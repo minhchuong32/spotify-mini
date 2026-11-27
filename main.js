@@ -30,8 +30,8 @@ const accountLoginButton = $(".account-login-button");
 const accountForm = $(".account-form");
 const accountPasswordInput = $("#account-password");
 const accountMessage = $(".account-message");
-const accountSongSplitIndex = 22;
-const accountNames = ["achuongdepzai", "baongocdangiu"];
+const accountSongSplitIndex = 23;
+const accountNames = ["achuongdepzai", "diemhiencute"];
 const storedAccount =
   localStorage.getItem("spotify-mini-current-account") || "";
 
@@ -192,7 +192,13 @@ const app = {
 
     
 
-    // baongoc
+    // diemhien
+      {
+      name: "Chờ anh chút thôi ...",
+      singer: "CONGB",
+      path: "./assets/music/choanhchuththoi.mp3",
+      image: "./assets/images/dh.jpg",
+    },
     {
       name: "Secret",
       singer: "Quang Hùng MasterD, CODYNAMVO, CONGB và Wren Evans",
@@ -254,7 +260,7 @@ const app = {
     audio.pause();
     progress.value = 0;
     this.songs =
-      account === "baongocdangiu"
+      account === "diemhiencute"
         ? this.allSongs.slice(accountSongSplitIndex)
         : this.allSongs.slice(0, accountSongSplitIndex);
     this.currentIndex = 0;
@@ -263,8 +269,8 @@ const app = {
   },
   renderAccounts: function () {
     accountAvatarImage.src =
-      this.loggedInAccount === "baongocdangiu"
-        ? "./assets/images/baongoc.jpg"
+      this.loggedInAccount === "diemhiencute"
+        ? "./assets/images/diemhien.jpg"
         : "./assets/images/admin.jpg";
     accountAvatarImage.alt = this.loggedInAccount
       ? `Ảnh đại diện ${this.loggedInAccount}`
