@@ -22,7 +22,7 @@ const nextSong = $(".btn-next");
 const prevSong = $(".btn-prev");
 const randomBtn = $(".btn-random");
 const repeatBtn = $(".btn-repeat");
-const playlist = $(".playlist");
+const playlist = $(".playlist");const accountNames = ["achuongdepzai", "diemhiencute"];
 const accountPanel = $(".account-panel");
 const accountAvatarImage = $(".account-avatar-image");
 const accountStatus = $(".account-status");
