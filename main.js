@@ -303,6 +303,7 @@ const app = {
       app.loggedInAccount = account;
       localStorage.setItem("spotify-mini-current-account", app.loggedInAccount);
       app.setSongsForAccount(account);
+      app.playAudio();
       app.renderAccounts();
       accountForm.hidden = true;
       syncDashboardHeight();
@@ -332,7 +333,7 @@ const app = {
       if (_this.isPlaying) {
         audio.pause();
       } else {
-        audio.play();
+        _this.playAudio();
       }
     };
 
@@ -377,7 +378,7 @@ const app = {
       } else {
         _this.nextSong();
       }
-      audio.play();
+      _this.playAudio();
       _this.render();
       _this.scrollActiveSongIntoView();
     };
@@ -389,7 +390,7 @@ const app = {
       } else {
         _this.prevSong();
       }
-      audio.play();
+      _this.playAudio();
       _this.render();
     };
 
@@ -402,7 +403,7 @@ const app = {
       _this.isRandom = !_this.isRandom; // đảo ngược giá trị isRandom
       randomBtn.classList.toggle("active", _this.isRandom); // thêm class active nếu isRandom = true
       _this.randomSong();
-      audio.play();
+      _this.playAudio();
     };
 
     // Xử lí lặp lại một song
@@ -419,12 +420,10 @@ const app = {
     audio.onended = function () {
       if (_this.isRandom) {
         _this.playRandomSong();
-      } else if (_this.isRepeat) {
-        audio.play();
-      } else {
+      } else if (!_this.isRepeat) {
         _this.nextSong();
       }
-      audio.play();
+      _this.playAudio();
       _this.render();
     };
 
@@ -446,7 +445,7 @@ const app = {
           _this.currentIndex = Number(songNode.dataset.index); // lấy index của bài hát
           _this.loadCurrentSong(); // load bài hát hiện tại
           _this.render(); // render lại playlist
-          audio.play(); // play bài hát
+          _this.playAudio(); // play bài hát
         }
         // xử lí khi click vào option
         if (e.target.closest(".option")) {
@@ -467,6 +466,16 @@ const app = {
     heading.textContent = this.currentSong.name;
     cdThumb.style.backgroundImage = "url(" + this.currentSong.image + ")";
     audio.src = this.currentSong.path;
+  },
+  playAudio: function () {
+    const playRequest = audio.play();
+    if (playRequest && typeof playRequest.catch === "function") {
+      playRequest.catch((error) => {
+        if (error.name !== "AbortError") {
+          console.error("Audio playback failed:", error);
+        }
+      });
+    }
   },
   prevSong: function () {
     this.currentIndex--;
